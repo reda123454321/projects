@@ -20,6 +20,7 @@
       <a href="#services">Services</a>
       <a href="#styles">Styles</a>
       <a href="#booking">Booking</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <div class="header-actions">
       <label class="sr-only" for="language">Language</label>
@@ -114,14 +115,11 @@
         </div>
       </div>
       <div class="styles-grid">
-        <figure class="style-card style-tall reveal" data-category="fade"><img src="assets/images/styles/style-01.jpg" alt="Fade haircut style 01" loading="lazy"><figcaption><span>01 / FADE</span><strong>Low fade</strong></figcaption></figure>
-        <figure class="style-card reveal" data-category="classic"><img src="assets/images/styles/style-02.jpg" alt="Classic haircut style 02" loading="lazy"><figcaption><span>02 / CLASSIC</span><strong>Textured crop</strong></figcaption></figure>
-        <figure class="style-card reveal" data-category="fade"><img src="assets/images/styles/style-03.jpg" alt="Fade haircut style 03" loading="lazy"><figcaption><span>03 / FADE</span><strong>Mid fade</strong></figcaption></figure>
-        <figure class="style-card reveal" data-category="beard"><img src="assets/images/styles/style-04.jpg" alt="Beard style 04" loading="lazy"><figcaption><span>04 / BEARD</span><strong>Clean beard line</strong></figcaption></figure>
-        <figure class="style-card reveal" data-category="classic"><img src="assets/images/styles/style-05.jpg" alt="Classic haircut style 05" loading="lazy"><figcaption><span>05 / CLASSIC</span><strong>Modern classic</strong></figcaption></figure>
-        <figure class="style-card reveal" data-category="fade"><img src="assets/images/styles/style-06.jpg" alt="Fade haircut style 06" loading="lazy"><figcaption><span>06 / FADE</span><strong>Skin fade</strong></figcaption></figure>
-      </div>
-      <div class="gallery-tip"><span>✳</span><p><strong>Your photos go here.</strong> Replace the six files in <code>assets/images/styles/</code>. Keep the filenames style-01.jpg to style-06.jpg, or update the image paths in index.html.</p></div>
+<figure class="style-card style-tall reveal" data-category="fade"><img src="https://www.ebarber.gr/photo/uploads/k1E3jv52lvygxDNy6ViYWYWypwt8Zd1eyEa0UJuF.jpg" alt="Taper fade haircut on a real client" loading="lazy"><figcaption><span>01 / TAPER</span><strong>Taper fade</strong></figcaption></figure>
+<figure class="style-card reveal" data-category="classic"><img src="https://shultonbarbershopnj.com/assets/IMG_6741_1765758541492-CGvu8Ghf.jpg" alt="Fresh buzz cut on a real client" loading="lazy"><figcaption><span>02 / CLASSIC</span><strong>Buzz cut</strong></figcaption></figure>
+<figure class="style-card reveal" data-category="fade"><img src="https://www.shahabbarber.ch/assets/star-4.png" alt="Barber creating a clean fade" loading="lazy"><figcaption><span>03 / HIGH FADE</span><strong>High fade</strong></figcaption></figure>
+<figure class="style-card reveal" data-category="fade"><img src="https://images.squarespace-cdn.com/content/v1/660bee0e84b4da112b0ad34a/a37b5dab-1289-48d8-8803-ce912689b609/img_0128.jpeg" alt="Fresh textured fade in a barbershop" loading="lazy"><figcaption><span>04 / BURST FADE</span><strong>Burst fade</strong></figcaption></figure></div>
+<div class="gallery-tip"><span>✳</span><p>Haircut references are for inspiration. Replace these with LAMARTI client photos (with permission) to build an authentic portfolio.</p></div>
     </section>
 
     <!-- BOOKING: visual booking request only until the PHP/MySQL backend is connected. -->
@@ -134,17 +132,19 @@
           <div class="booking-fact"><span>01</span><div><strong>10:00 — 00:00</strong><small>Available appointment window</small></div></div>
           <div class="booking-fact"><span>02</span><div><strong>Pay at the shop</strong><small>Cash payment only</small></div></div>
         </div>
-        <form class="booking-form reveal" id="booking-form">
-          <div class="form-heading"><span>BOOKING REQUEST</span><span>LET’S GET YOU FRESH <b>↗</b></span></div>
-          <label for="service">Select your service</label>
-          <select id="service" required><option value="">Choose a service</option><option>Classic haircut</option><option>Fade & detail</option><option>Beard design</option><option>Hair + beard</option></select>
-          <div class="form-row"><div><label for="visit-date">Preferred date</label><input id="visit-date" type="date" required></div><div><label for="visit-time">Preferred time</label><select id="visit-time" required><option value="">Choose time</option></select></div></div>
-          <label for="client-name">Full name</label><input id="client-name" type="text" autocomplete="name" placeholder="Your name" required>
-          <label for="client-phone">Phone number</label><input id="client-phone" type="tel" autocomplete="tel" placeholder="+212 ..." required>
-          <button class="button form-submit" type="submit">Request appointment <span>↗</span></button>
-          <p class="form-disclaimer">Preview only — your request is not saved or sent until the secure booking backend is connected.</p>
-          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-        </form>
+        <form class="booking-form reveal" id="booking-form" novalidate>
+<div class="form-heading"><span>PRIVATE APPOINTMENT</span><span>01 — 02 ✦</span></div><div class="booking-progress"><span class="booking-progress-fill" id="booking-progress-fill"></span></div>
+<div class="booking-step is-active" data-booking-step="1"><p class="booking-step-title">Choose your experience</p>
+<label for="service">Service</label><select id="service" name="service" required><option value="">Select a service</option><option>Classic haircut</option><option>Taper fade</option><option>Buzz cut</option><option>High fade</option><option>Burst fade</option><option>Beard design</option><option>Hair + beard</option></select>
+<div class="form-row"><div><label for="visit-date">Appointment date</label><input id="visit-date" name="date" type="date" required></div><div><label for="visit-time">Available time</label><select id="visit-time" name="time" required><option value="">Select time</option></select></div></div>
+<p class="field-hint">Appointment requests are available from 10:00 to 23:30, subject to confirmation.</p><button class="button form-submit" type="button" data-booking-next>Continue to your details →</button></div>
+<div class="booking-step" data-booking-step="2" hidden><p class="booking-step-title">Your details</p>
+<label for="client-name">Full name</label><input id="client-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required minlength="2">
+<label for="client-phone">Phone number</label><input id="client-phone" name="phone" type="tel" autocomplete="tel" placeholder="+212 6..." pattern="[+0-9 ()-]{8,20}" required>
+<label for="client-email">Email address <span class="optional-label">OPTIONAL</span></label><input id="client-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="booking-note">Special request <span class="optional-label">OPTIONAL</span></label><textarea id="booking-note" name="note" rows="3" placeholder="Haircut reference or preference..."></textarea>
+<div class="booking-step-actions"><button class="button button-back" type="button" data-booking-back>← Back</button><button class="button form-submit" type="submit">Request appointment ↗</button></div></div>
+<p class="form-disclaimer">Cash payment at the shop. Preview only — requests are not stored or sent until the secure PHP booking backend is connected.</p><p class="form-message" id="form-message" role="status" aria-live="polite"></p></form>
       </div>
     </section>
 
@@ -157,9 +157,10 @@
     <section class="section-wrap contact-section" id="contact">
       <div><p class="eyebrow">04 / FIND THE STUDIO</p><h2>See you<br><em>in the chair.</em></h2></div>
       <div class="contact-meta"><div><small>YOUR BARBER</small><strong>Safi</strong></div><div><small>OPENING WINDOW</small><strong>10:00 — 00:00</strong></div><div><small>PAYMENT</small><strong>Cash at the shop</strong></div></div>
-    </section>
-  </main>
+<a class="contact-cta" href="contact.html">Send us a message ↗</a>
+</section>
+</main>
 
-  <footer class="site-footer"><a class="brand brand-logo footer-logo" href="#home" aria-label="Lamarti Barber home"><img src="assets/images/lamarti-barber-logo.svg" alt="LAMARTI BARBER logo"></a><span>© <span id="year"></span> LAMARTI BARBER</span><a href="#home">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer"><a class="brand brand-logo footer-logo" href="#home" aria-label="Lamarti Barber home"><img src="assets/images/lamarti-barber-logo.svg" alt="LAMARTI BARBER logo"></a><span>© <span id="year"></span> LAMARTI BARBER</span><a href="admin.html">ADMIN</a><a href="#home">BACK TO TOP ↑</a></footer>
 </body>
 </html>
