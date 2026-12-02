@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" role="img" aria-labelledby="title desc">
+<title id="title">LAMARTI BARBER emblem</title>
+<desc id="desc">A premium navy, silver, red and blue barber pole shield with crossed barber tools and LAMARTI BARBER lettering.</desc>
+<defs>
+  <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#7d8792"/><stop offset=".42" stop-color="#f8f8f8"/><stop offset=".63" stop-color="#68727e"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#89939d"/></linearGradient>
+  <linearGradient id="navy" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#16375d"/><stop offset=".5" stop-color="#071b35"/><stop offset="1" stop-color="#020a14"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5b66"/><stop offset=".5" stop-color="#c82032"/><stop offset="1" stop-color="#78101d"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#76c8ff"/><stop offset=".5" stop-color="#1764ad"/><stop offset="1" stop-color="#071b35"/></linearGradient>
+  <clipPath id="poleClip"><rect x="184" y="64" width="52" height="184" rx="24"/></clipPath>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#shadow)">
+  <path d="M210 12 371 75 389 220 353 355 210 438 67 355 31 220 49 75Z" fill="url(#navy)" stroke="url(#chrome)" stroke-width="8"/>
+  <path d="M210 27 357 85 372 219 339 341 210 416 81 341 48 219 63 85Z" fill="none" stroke="#c82032" stroke-width="3"/>
+  <path d="M210 38 346 92 358 216 328 329 210 397 92 329 62 216 74 92Z" fill="none" stroke="#4e8ec2" stroke-width="2"/>
+  <!-- Crossed barber tools -->
+  <g fill="none" stroke="url(#chrome)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M102 104 318 275M318 104 102 275"/>
+    <path d="M98 100 72 79 61 91 88 117M322 100 348 79 359 91 332 117"/>
+    <path d="M93 268 77 289M327 268 343 289"/>
+  </g>
+  <g fill="url(#navy)" stroke="url(#chrome)" stroke-width="5">
+    <circle cx="78" cy="92" r="17"/><circle cx="342" cy="92" r="17"/>
+  </g>
+  <!-- Pole -->
+  <rect x="178" y="53" width="64" height="205" rx="30" fill="url(#chrome)" stroke="#f5f5f5" stroke-width="3"/>
+  <g clip-path="url(#poleClip)">
+    <rect x="184" y="64" width="52" height="184" fill="#fff"/>
+    <path d="M163 91 221 33M177 137 270 44M177 190 290 77M179 244 296 127M192 280 296 176" stroke="url(#red)" stroke-width="23"/>
+    <path d="M185 115 255 45M185 169 282 72M185 223 295 113M199 267 295 171" stroke="url(#blue)" stroke-width="19"/>
+  </g>
+  <path d="M171 60 Q210 39 249 60L242 75H178Z" fill="url(#chrome)" stroke="#fff" stroke-width="2"/>
+  <path d="M171 247H249L241 266H179Z" fill="url(#chrome)" stroke="#fff" stroke-width="2"/>
+  <path d="M210 8 219 25 239 28 224 42 228 62 210 52 192 62 196 42 181 28 201 25Z" fill="url(#chrome)" stroke="#071b35" stroke-width="2"/>
+  <!-- Name plate -->
+  <path d="M52 268 78 245H342L368 268 354 337 210 375 66 337Z" fill="url(#navy)" stroke="url(#chrome)" stroke-width="7"/>
+  <path d="M66 273H354" stroke="#c82032" stroke-width="3"/>
+  <text x="210" y="316" fill="#fff" stroke="#66717c" stroke-width=".6" paint-order="stroke" text-anchor="middle" font-family="Georgia,serif" font-size="48" font-weight="bold" letter-spacing="1">LAMARTI</text>
+  <path d="M116 329H304" stroke="url(#chrome)" stroke-width="2"/>
+  <text x="210" y="356" fill="#f5f5f5" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="8">BARBER</text>
+  <path d="M111 385 210 414 309 385" fill="none" stroke="url(#chrome)" stroke-width="4"/>
+  <g fill="#fff"><path d="m95 352 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z"/><path d="m325 352 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z"/></g>
+</g>
+</svg>
