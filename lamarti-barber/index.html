@@ -3,57 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111315">
+  <meta name="theme-color" content="#0d0f12">
   <meta name="description" content="LAMARTI BARBER — precision cuts, clean fades and personal style by Safi.">
   <title>LAMARTI BARBER — Your Style, Refined</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand brand-logo" href="#home" aria-label="Lamarti Barber home"><img src="assets/images/lamarti-barber-logo.svg" alt="LAMARTI BARBER logo"></a>
+  <header class="site-header luxury-header">
+    <a class="brand brand-logo" href="#home" aria-label="Lamarti Barber home"><img src="assets/images/lamarti-barber-logo.svg" alt="LAMARTI BARBER shield emblem"></a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#services">Services</a>
-      <a href="#styles">Styles</a>
-      <a href="#booking">Booking</a>
-      <a href="contact.html">Contact</a>
+    <nav class="main-nav luxury-nav" aria-label="Main navigation">
+      <a class="active" href="#home"><span class="nav-icon" aria-hidden="true">⌂</span>Home</a>
+      <a href="#services"><span class="nav-icon" aria-hidden="true">✂</span>Services</a>
+      <a href="#styles"><span class="nav-icon" aria-hidden="true">▧</span>Styles</a>
+      <a href="#booking"><span class="nav-icon" aria-hidden="true">▣</span>Booking</a>
+      <a href="#safi"><span class="nav-icon" aria-hidden="true">♙</span>Safi</a>
+      <a href="auth.html?mode=login"><span class="nav-icon" aria-hidden="true">♙</span>Login</a>
     </nav>
-    <div class="header-actions">
+    <div class="header-actions luxury-header-actions">
+      <a class="signup-pill" href="auth.html?mode=signup"><span aria-hidden="true">＋</span> Sign Up</a>
+      <span class="header-divider" aria-hidden="true"></span>
       <label class="sr-only" for="language">Language</label>
-      <select id="language" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">ع</option></select>
-      <a class="login-link" href="auth.html?mode=login">Login</a>
-      <a class="button button-small" href="#booking">Book now <span>↗</span></a>
+      <span class="language-wrap"><span class="globe-icon" aria-hidden="true">◎</span><select id="language" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option></select><span class="language-chevron">⌄</span></span>
     </div>
   </header>
 
   <main>
-    <!-- HERO: large editorial layout with depth and a clear booking action. -->
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="eyebrow-line"></span> BARBERING, WITH CHARACTER</p>
-        <p class="hero-kicker">NOT JUST A HAIRCUT. YOUR SIGNATURE.</p>
-        <h1>Own your<br><em>look.</em></h1>
-        <p class="hero-description">Sharp details. Fresh confidence. A personal barber experience shaped around your style.</p>
-        <div class="hero-actions">
-          <a class="button" href="#booking">Reserve your chair <span>↗</span></a>
-          <a class="under-link" href="#styles">Explore styles <span>↓</span></a>
+    <!-- HERO: dark luxury experience with the original Lamarti shield identity. -->
+    <section class="hero hero-luxury" id="home">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-neon" aria-hidden="true">LOOK GOOD<br><span>FEEL GREAT</span></div>
+      <div class="hero-left reveal">
+        <p class="hero-eyebrow">PREMIUM BARBERSHOP</p>
+        <h1 class="luxury-wordmark"><span>LAMARTI</span><strong>BARBER</strong></h1>
+        <p class="hero-tagline">More Than a Haircut...<br><em>It's a Lifestyle.</em></p>
+        <a class="hero-book-button" href="#booking"><span class="calendar-icon" aria-hidden="true">▦</span><span>BOOK NOW</span><b>›</b></a>
+        <div class="hero-socials" aria-label="Social media">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">♪</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+          <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a>
         </div>
-        <div class="hero-bottom-note"><span>01</span><span class="note-rule"></span><span>PRECISION IN EVERY DETAIL</span></div>
       </div>
-      <div class="hero-art reveal">
-        <div class="hero-photo-frame">
-          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1400&q=90" alt="Modern barber studio with professional barber chair">
+      <div class="hero-centerpiece reveal">
+        <div class="hero-emblem-halo"></div>
+        <img class="hero-main-emblem" src="assets/images/lamarti-barber-logo.svg" alt="LAMARTI BARBER premium shield emblem with barber pole and grooming tools">
+        <div class="emblem-caption"><span></span><strong>STYLE <i>•</i> PRECISION <i>•</i> CONFIDENCE</strong><span></span></div>
+      </div>
+      <aside class="hero-widgets reveal" aria-label="Live shop information">
+        <div class="hero-status-card">
+          <div class="status-widget customers-widget"><span class="widget-icon" aria-hidden="true">♙</span><span class="widget-label">CUSTOMERS NOW</span><strong>3</strong><small>DEMO COUNT</small></div>
+          <div class="status-widget shop-widget"><span class="widget-icon" aria-hidden="true">◷</span><span class="widget-label">SHOP STATUS</span><strong id="hero-shop-status" class="shop-open">Open</strong><small>10:00 — 00:00</small></div>
         </div>
-        <div class="hero-orbit orbit-one"></div>
-        <div class="hero-orbit orbit-two"></div>
-        <div class="hero-stamp"><span>EST.</span><strong>L.</strong><span>GOOD CUT<br>GOOD ENERGY</span></div>
-        <div class="hero-image-caption"><span>THE BARBER EXPERIENCE</span><span>01 / 03</span></div>
-      </div>
-      <div class="hero-side-label">LAMARTI — BARBER STUDIO</div>
+        <div class="hero-clock-card">
+          <span class="clock-label">MOROCCO LOCAL TIME</span>
+          <strong id="hero-clock">--:--:--</strong>
+          <span id="hero-date">Loading date…</span>
+        </div>
+      </aside>
+      <div class="hero-signature">Lamarti Barber<span></span></div>
+      <a class="hero-scroll-cue" href="#services" aria-label="Scroll to services"><span>SCROLL TO DISCOVER</span><b>⌄</b></a>
     </section>
 
     <!-- A compact strip gives visitors useful shop information without fake live data. -->
@@ -115,10 +129,10 @@
         </div>
       </div>
       <div class="styles-grid">
-<figure class="style-card style-tall reveal" data-category="fade"><img src="https://www.ebarber.gr/photo/uploads/k1E3jv52lvygxDNy6ViYWYWypwt8Zd1eyEa0UJuF.jpg" alt="Taper fade haircut on a real client" loading="lazy"><figcaption><span>01 / TAPER</span><strong>Taper fade</strong></figcaption></figure>
-<figure class="style-card reveal" data-category="classic"><img src="https://shultonbarbershopnj.com/assets/IMG_6741_1765758541492-CGvu8Ghf.jpg" alt="Fresh buzz cut on a real client" loading="lazy"><figcaption><span>02 / CLASSIC</span><strong>Buzz cut</strong></figcaption></figure>
-<figure class="style-card reveal" data-category="fade"><img src="https://www.shahabbarber.ch/assets/star-4.png" alt="Barber creating a clean fade" loading="lazy"><figcaption><span>03 / HIGH FADE</span><strong>High fade</strong></figcaption></figure>
-<figure class="style-card reveal" data-category="fade"><img src="https://cdn.shopify.com/s/files/1/0255/2417/4922/files/Fresh_Curly_Buzz_Cut_Burst_Fade_with_Clean_Tapered_Edges_1_1024x1024.jpg?v=1729598617" alt="Burst fade buzz cut with a curved blend around the ear" loading="lazy"><figcaption><span>04 / BURST FADE</span><strong>Burst fade</strong></figcaption></figure></div>
+<figure class="style-card style-tall reveal" data-category="fade"><img src="https://cdn.shopify.com/s/files/1/0708/2003/6883/files/taper-cut-for-workplace.png?v=1774355951" alt="Taper fade haircut with longer styled top and tapered sides" loading="lazy"><figcaption><span>01 / TAPER FADE</span><strong>Taper Fade</strong></figcaption></figure>
+<figure class="style-card reveal" data-category="classic"><img src="https://static.glossgenius.com/public/service/d2a52cda2aaba7bc833440cb98f457e8c8f47e2b/image/bfff521da51381fd804cb7470cf14a47.jpg" alt="Short even buzz cut with a clean natural hairline" loading="lazy"><figcaption><span>02 / BUZZ CUT</span><strong>Buzz Cut</strong></figcaption></figure>
+<figure class="style-card reveal" data-category="fade"><img src="https://images.squarespace-cdn.com/content/v1/6760e40d260f83629c2f78bc/e20cf4cc-dc5d-4327-ad08-1dd4df2de081/IMG_8475.jpeg" alt="High skin fade haircut with curly textured hair on top" loading="lazy"><figcaption><span>03 / HIGH FADE</span><strong>High Fade</strong></figcaption></figure>
+<figure class="style-card reveal" data-category="fade"><img src="https://cdn.wisebarber.com/wisebarber/images/t32k6dq13rmcffr.jpg?quality=80&width=1200" alt="Burst fade haircut with curved fade wrapping around the ear" loading="lazy"><figcaption><span>04 / BURST FADE</span><strong>Burst Fade</strong></figcaption></figure></div>
 <div class="gallery-tip"><span>✳</span><p>Haircut references are for inspiration. Replace these with LAMARTI client photos (with permission) to build an authentic portfolio.</p></div>
     </section>
 
