@@ -1255,3 +1255,45 @@ code {
     transform: none;
   }
 }
+
+
+/* 16. LAMARTI BRAND MARK — replace the old text-and-pole header lockup. */
+.brand-logo {
+  width: 66px;
+  height: 74px;
+  flex: 0 0 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  letter-spacing: 0;
+}
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.site-header {
+  min-height: 82px;
+}
+.main-nav {
+  gap: clamp(20px, 3vw, 42px);
+}
+.header-actions {
+  gap: 15px;
+}
+.footer-logo {
+  width: 54px;
+  height: 59px;
+  flex-basis: 54px;
+}
+@media (max-width: 720px) {
+  .brand-logo {
+    width: 54px;
+    height: 61px;
+    flex-basis: 54px;
+  }
+  .site-header {
+    height: 70px;
+  }
+}
