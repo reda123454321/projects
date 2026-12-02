@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24231f">
+  <title>Admin Dashboard — LAMARTI BARBER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark"><span class="barber-pole" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="brand-name" style="color:#fff">LAMARTI<small>ADMIN</small></span></a>
+      <nav aria-label="Admin navigation">
+        <a class="active" href="#overview">OVERVIEW</a>
+        <a href="#bookings">APPOINTMENTS</a>
+        <a href="#customers">CUSTOMERS</a>
+        <a href="#team">BARBERS</a>
+        <a href="#shop-control">SHOP STATUS</a>
+        <a href="#settings">SETTINGS</a>
+        <a href="index.html">← VIEW WEBSITE</a>
+      </nav>
+    </aside>
+    <main class="admin-main" id="overview">
+      <div class="admin-topbar"><div><p class="eyebrow">LAMARTI BARBER / CONTROL PANEL</p><h1>Dashboard</h1></div><a class="back-home" href="index.html">VIEW WEBSITE ↗</a></div>
+      <div class="admin-demo-banner"><strong>PREVIEW MODE:</strong> This dashboard is a frontend prototype. No customer data, bookings, or shop status is stored yet. Connect secure PHP + MySQL before using it in the real shop.</div>
+      <section class="admin-stat-grid" aria-label="Dashboard metrics">
+        <article class="admin-stat"><span>Today's bookings</span><strong>—</strong></article>
+        <article class="admin-stat"><span>Customers in shop</span><strong>—</strong></article>
+        <article class="admin-stat"><span>Registered clients</span><strong>—</strong></article>
+        <article class="admin-stat"><span>Pending requests</span><strong>—</strong></article>
+      </section>
+      <section class="admin-card" id="shop-control">
+        <p class="eyebrow">SHOP OPERATIONS</p><h2>Shop status</h2>
+        <p class="admin-placeholder">Choose the current state for this interface preview. In production, this action will require an authenticated administrator and will update the database.</p>
+        <div class="admin-status-options">
+          <button type="button" data-shop-status="Open">OPEN</button>
+          <button type="button" data-shop-status="On break">ON BREAK</button>
+          <button type="button" data-shop-status="Closed / Rest">CLOSED / REST</button>
+        </div>
+        <p class="admin-placeholder">Preview status: <strong id="admin-status-preview">Not set</strong></p>
+      </section>
+      <section class="admin-card" id="bookings"><p class="eyebrow">DAILY ACTIVITY</p><h2>Appointments</h2><p class="admin-placeholder">Appointment management, barber schedules, cancellations, and rescheduling will appear here after backend integration.</p></section>
+      <section class="admin-card" id="customers"><p class="eyebrow">CLIENT MANAGEMENT</p><h2>Customers</h2><p class="admin-placeholder">Customer profiles, roles, and visit history will be loaded from the protected database.</p></section>
+      <section class="admin-card" id="team"><p class="eyebrow">TEAM MANAGEMENT</p><h2>Barbers</h2><p class="admin-placeholder">Admin-managed barber profiles, services, working hours, and breaks.</p></section>
+      <section class="admin-card" id="settings"><p class="eyebrow">CONFIGURATION</p><h2>Shop settings</h2><p class="admin-placeholder">Opening hours, notifications, languages, and booking rules will be configurable here.</p></section>
+    </main>
+  </div>
+</body>
+</html>
