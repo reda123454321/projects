@@ -3,3 +3,394 @@ body[dir=rtl]{font-family:var(--sans)}body[dir=rtl] .hero-copy,body[dir=rtl] .se
 @media(max-width:900px){.main-nav{gap:14px}.main-nav a{font-size:9px}.hero{gap:4%;min-height:560px}.hero-visual{height:410px}.hero-note{margin-top:45px}.story-copy{padding:65px 45px}.team-card img{height:290px}.booking-section{gap:6%}}
 @media(max-width:680px){.announcement{font-size:8px;gap:10px}.site-header{height:72px}.menu-toggle{display:flex;width:34px;height:34px;flex-direction:column;justify-content:center;gap:6px;order:3}.menu-toggle span{height:1px;width:23px;background:var(--ink)}.main-nav{display:none;position:absolute;top:71px;left:0;right:0;padding:24px 5vw;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;gap:20px}.main-nav.open{display:flex}.main-nav a{font-size:12px}.header-actions{margin-left:auto;margin-right:16px;gap:10px}.header-book{min-height:38px;padding:0 12px;font-size:8px}.language-select{font-size:9px}.hero{padding:55px 0 70px;grid-template-columns:1fr;gap:45px}.hero-copy{padding:0}.hero h1{font-size:65px}.hero-note{margin-top:42px}.hero-visual{height:390px;margin-left:20px}.image-stamp{left:-20px;top:25px}.section-heading{align-items:start;flex-direction:column;gap:15px;margin-bottom:32px}.section-heading h2,.story-copy h2,.booking-intro h2,.contact-section h2{font-size:48px}.services-section,.team-section{padding-top:80px;padding-bottom:80px}.service-card{grid-template-columns:42px 1fr 25px;min-height:118px}.service-card h3{font-size:22px}.story-section{grid-template-columns:1fr}.story-image{min-height:340px;height:340px}.story-copy{padding:60px 7%}.story-signature{margin-top:45px}.team-grid{grid-template-columns:1fr 1fr;gap:20px}.team-card img{height:250px}.team-card:last-child{display:none}.gallery-section{padding:75px 0}.gallery-filters{flex-wrap:wrap}.gallery-grid{grid-template-columns:1fr 1fr;gap:12px}.gallery-grid figure:nth-child(2){margin-top:28px}.gallery-grid img{height:230px}.gallery-grid figure:last-child{display:none}.booking-section{padding-top:80px;padding-bottom:80px;grid-template-columns:1fr;gap:35px}.booking-form{padding:24px}.community-inner{padding-top:75px;padding-bottom:80px}.community-decoration{font-size:230px;right:-5%}.contact-section{padding-top:80px;padding-bottom:80px;flex-direction:column;gap:30px}.contact-details{width:100%}.site-footer{gap:15px;flex-wrap:wrap}.site-footer>span{order:3;width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* =========================================================
+   LAMARTI BARBER — LIVE SHOP STRIP
+   The clock is real; occupancy and status await backend data.
+   ========================================================= */
+.live-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 5vw;
+  background: #eae3d7;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.live-strip__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.live-strip__label {
+  color: var(--gold);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+.live-strip__item strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.live-strip__item > span:last-child {
+  color: var(--muted);
+  font-size: 8px;
+}
+.live-strip__occupancy strong {
+  font-size: 25px;
+}
+.status-pending {
+  color: var(--muted);
+}
+
+/* =========================================================
+   BARBER POLE BRAND MARK — BLUE / WHITE / RED
+   ========================================================= */
+.brand-mark {
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+}
+.barber-pole {
+  position: relative;
+  display: block;
+  width: 13px;
+  height: 27px;
+  overflow: hidden;
+  border: 1px solid #d5d5d5;
+  border-radius: 7px;
+  background: #fff;
+}
+.barber-pole i {
+  position: absolute;
+  top: -5px;
+  left: 2px;
+  width: 5px;
+  height: 39px;
+  transform: rotate(35deg);
+  background: #2457a6;
+}
+.barber-pole i:nth-child(2) {
+  left: 6px;
+  background: #fff;
+}
+.barber-pole i:nth-child(3) {
+  left: 10px;
+  background: #c8323d;
+}
+.brand-mark .barber-pole {
+  transform: rotate(0deg);
+}
+.header-actions {
+  gap: 12px;
+}
+.auth-link {
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.button-outline {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--gold);
+  color: var(--ink);
+  background: transparent;
+}
+.field-hint {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 9px;
+}
+.footer-account {
+  display: flex;
+  gap: 16px;
+}
+.footer-account a {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+/* =========================================================
+   AUTHENTICATION PAGES
+   Frontend presentation only until secure PHP auth is added.
+   ========================================================= */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(280px, .9fr) 1.1fr;
+  background: var(--paper);
+}
+.auth-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 42px 7%;
+  color: var(--paper);
+  background: var(--ink);
+}
+.auth-aside h1 {
+  max-width: 470px;
+  font-size: clamp(48px, 6vw, 76px);
+}
+.auth-aside p {
+  max-width: 360px;
+  color: #c0b9ae;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.auth-panel {
+  width: min(470px, 88%);
+  margin: auto;
+  padding: 48px 0;
+}
+.auth-tabs {
+  display: flex;
+  gap: 24px;
+  margin: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.auth-tabs a {
+  padding: 0 0 13px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.auth-tabs a.active {
+  color: var(--ink);
+  border-bottom: 2px solid var(--gold);
+}
+.auth-form label {
+  display: block;
+  margin: 17px 0 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.auth-form input {
+  width: 100%;
+  height: 48px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.auth-form button {
+  width: 100%;
+  margin-top: 25px;
+  border: 0;
+  cursor: pointer;
+}
+.auth-note {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.7;
+}
+.back-home {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   ADMIN DASHBOARD PREVIEW
+   Demo metrics are labelled; real data requires PHP + MySQL.
+   ========================================================= */
+.admin-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  background: #f5f2ec;
+}
+.admin-sidebar {
+  padding: 30px 22px;
+  color: var(--paper);
+  background: #24231f;
+}
+.admin-sidebar nav {
+  display: grid;
+  gap: 8px;
+  margin-top: 55px;
+}
+.admin-sidebar nav a {
+  padding: 13px 12px;
+  color: #c8c1b6;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.admin-sidebar nav a.active,
+.admin-sidebar nav a:hover {
+  color: #fff;
+  background: #3b3831;
+}
+.admin-main {
+  padding: 36px clamp(20px, 4vw, 55px);
+}
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+.admin-topbar h1 {
+  margin: 0;
+  font-size: 36px;
+}
+.admin-demo-banner {
+  padding: 13px 16px;
+  border: 1px solid #e1d2b7;
+  background: #f2eadc;
+  color: #766044;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 24px 0;
+}
+.admin-stat {
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.admin-stat span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.admin-stat strong {
+  display: block;
+  margin-top: 12px;
+  font: 500 30px var(--serif);
+}
+.admin-card {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.admin-card h2 {
+  margin: 0 0 18px;
+  font-size: 25px;
+}
+.admin-status-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.admin-status-options button {
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  font-size: 10px;
+}
+.admin-status-options button:hover {
+  border-color: var(--gold);
+  background: #f5f0e7;
+}
+.admin-placeholder {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   RESPONSIVE ADJUSTMENTS FOR NEW COMPONENTS
+   ========================================================= */
+@media (max-width: 900px) {
+  .header-actions {
+    gap: 8px;
+  }
+  .auth-link {
+    font-size: 8px;
+  }
+  .admin-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .live-strip {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5px;
+    padding: 12px 3%;
+  }
+  .live-strip__label {
+    font-size: 6px;
+    letter-spacing: .08em;
+  }
+  .live-strip__item strong {
+    font-size: 16px;
+  }
+  .live-strip__item > span:last-child {
+    max-width: 100px;
+    font-size: 7px;
+  }
+  .header-actions {
+    margin-right: 8px;
+    gap: 7px;
+  }
+  .header-signup {
+    display: none;
+  }
+  .auth-link {
+    font-size: 7px;
+  }
+  .footer-account {
+    gap: 10px;
+  }
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+  .auth-aside {
+    min-height: 260px;
+    padding: 28px 7%;
+  }
+  .auth-aside h1 {
+    margin: 30px 0 12px;
+    font-size: 43px;
+  }
+  .auth-panel {
+    padding: 35px 0;
+  }
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    padding: 18px 5%;
+  }
+  .admin-sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 18px;
+  }
+  .admin-sidebar nav a {
+    padding: 9px;
+    font-size: 8px;
+  }
+  .admin-main {
+    padding: 25px 5%;
+  }
+  .admin-stat-grid {
+    gap: 9px;
+  }
+  .admin-stat {
+    padding: 15px;
+  }
+}
