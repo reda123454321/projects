@@ -347,3 +347,75 @@ if (profileForm) {
   }));
   sync();
 })();
+
+
+/* =========================================================
+   ADMIN DASHBOARD — appointment and client directory preview
+   Demo records are local to this browser only; no real booking
+   or customer database is connected yet.
+   ========================================================= */
+(function initAdminDashboard(){
+  const root=document.querySelector(".admin-shell");
+  if(!root)return;
+  const STORAGE_KEY="lamartiAdminDemoAppointmentsV1";
+  const seed=[
+    {id:"LB-2401",name:"Youssef Amrani",phone:"+212 6 12 34 56 78",email:"youssef@example.com",service:"Haircut",date:"2026-12-02",time:"20:00",status:"In progress",barber:"Mohamed Lamarti"},
+    {id:"LB-2402",name:"Adam Benali",phone:"+212 6 23 45 67 89",email:"adam@example.com",service:"Keratin Treatment",date:"2026-12-02",time:"20:15",status:"In progress",barber:"Mohamed Lamarti"},
+    {id:"LB-2403",name:"Omar Tazi",phone:"+212 6 34 56 78 90",email:"omar@example.com",service:"Haircut",date:"2026-12-02",time:"21:00",status:"Upcoming",barber:"Mohamed Lamarti"},
+    {id:"LB-2404",name:"Anas El Fassi",phone:"+212 6 45 67 89 01",email:"anas@example.com",service:"Protein Treatment",date:"2026-12-02",time:"18:30",status:"Validated",barber:"Mohamed Lamarti"},
+    {id:"LB-2405",name:"Mehdi Karim",phone:"+212 6 56 78 90 12",email:"mehdi@example.com",service:"Facial Treatment",date:"2026-12-03",time:"11:30",status:"Upcoming",barber:"Mohamed Lamarti"},
+    {id:"LB-2406",name:"Hamza Idrissi",phone:"+212 6 67 89 01 23",email:"hamza@example.com",service:"Haircut, Facial Treatment",date:"2026-12-02",time:"17:00",status:"Validated",barber:"Mohamed Lamarti"}
+  ];
+  let appointments;
+  try{const saved=localStorage.getItem(STORAGE_KEY);appointments=saved?JSON.parse(saved):seed;if(!saved)localStorage.setItem(STORAGE_KEY,JSON.stringify(seed));}
+  catch{appointments=seed;}
+  let activeFilter="all";
+  const $=id=>document.getElementById(id);
+  const safe=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const dateLabel=value=>{const d=new Date(value+"T12:00:00");return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric"}).format(d);};
+  const initials=name=>name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+  const save=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(appointments));}catch{}};
+  const statusClass=status=>status==="In progress"?"progress":status==="Validated"?"validated":"upcoming";
+  const renderStats=()=>{
+    $("stat-total").textContent=appointments.length;
+    $("stat-progress").textContent=appointments.filter(a=>a.status==="In progress").length;
+    $("stat-waiting").textContent=appointments.filter(a=>a.status==="Upcoming").length;
+    $("stat-validated").textContent=appointments.filter(a=>a.status==="Validated"&&a.date==="2026-12-02").length;
+  };
+  const actionButton=a=>{
+    if(a.status==="In progress")return '<button class="admin-action-btn validate" type="button" data-validate="'+safe(a.id)+'">✓ VALIDATE COMPLETION</button>';
+    if(a.status==="Upcoming")return '<button class="admin-action-btn start" type="button" data-start="'+safe(a.id)+'">START SERVICE</button>';
+    return '<span class="admin-done-label">✓ COMPLETED</span>';
+  };
+  const renderLive=()=>{
+    const live=appointments.filter(a=>a.status==="In progress");
+    $("admin-live-list").innerHTML=live.length?live.map(a=>'<article class="admin-live-item"><div class="admin-client-avatar">'+safe(initials(a.name))+'</div><div class="admin-live-client"><strong>'+safe(a.name)+'</strong><span>'+safe(a.service)+'</span></div><div class="admin-live-time"><strong>'+safe(a.time)+'</strong><span>'+safe(a.barber)+'</span></div><span class="admin-status progress">IN PROGRESS</span><button class="admin-action-btn validate" type="button" data-validate="'+safe(a.id)+'">✓ VALIDATE</button></article>').join(""):'<div class="admin-empty">No client is currently in the chair.</div>';
+  };
+  const renderBookings=()=>{
+    const q=$("booking-search").value.trim().toLowerCase();
+    const rows=appointments.filter(a=>(activeFilter==="all"||a.status===activeFilter)&&[a.name,a.phone,a.service,a.id].join(" ").toLowerCase().includes(q));
+    $("booking-count").textContent=rows.length+" APPOINTMENTS";
+    $("admin-bookings-body").innerHTML=rows.map(a=>'<tr><td><div class="admin-table-client"><span class="admin-client-avatar small">'+safe(initials(a.name))+'</span><span><strong>'+safe(a.name)+'</strong><small>'+safe(a.phone)+'</small></span></div></td><td>'+safe(a.service)+'</td><td><strong>'+safe(dateLabel(a.date))+'</strong><small class="admin-cell-sub">'+safe(a.time)+'</small></td><td><span class="admin-status '+statusClass(a.status)+'">'+safe(a.status.toUpperCase())+'</span></td><td>'+actionButton(a)+'</td></tr>').join("");
+    $("booking-empty").hidden=rows.length>0;
+  };
+  const renderCustomers=()=>{
+    const q=$("customer-search").value.trim().toLowerCase();
+    const byEmail=new Map();
+    appointments.forEach(a=>{const key=(a.email||a.phone).toLowerCase();if(!byEmail.has(key))byEmail.set(key,{...a,visits:0,lastVisit:a.date});const c=byEmail.get(key);c.visits++;if(a.date>c.lastVisit)c.lastVisit=a.date;});
+    const clients=[...byEmail.values()].filter(c=>[c.name,c.email,c.phone].join(" ").toLowerCase().includes(q));
+    $("customer-count").textContent=clients.length+" CLIENTS";
+    $("admin-customers-grid").innerHTML=clients.map(c=>'<article class="admin-customer-card"><div class="admin-customer-top"><span class="admin-client-avatar">'+safe(initials(c.name))+'</span><span class="admin-customer-visits">'+c.visits+' VISIT'+(c.visits===1?"":"S")+'</span></div><h3>'+safe(c.name)+'</h3><p>'+safe(c.email)+'</p><p>'+safe(c.phone)+'</p><div class="admin-customer-foot"><span>LAST APPOINTMENT</span><strong>'+safe(dateLabel(c.lastVisit))+'</strong></div></article>').join("");
+    $("customer-empty").hidden=clients.length>0;
+  };
+  const render=()=>{renderStats();renderLive();renderBookings();renderCustomers();};
+  root.addEventListener("click",event=>{
+    const validate=event.target.closest("[data-validate]");
+    const start=event.target.closest("[data-start]");
+    if(validate){const item=appointments.find(a=>a.id===validate.dataset.validate);if(item){item.status="Validated";save();render();}}
+    if(start){const item=appointments.find(a=>a.id===start.dataset.start);if(item){item.status="In progress";save();render();}}
+  });
+  $("booking-search").addEventListener("input",renderBookings);
+  $("customer-search").addEventListener("input",renderCustomers);
+  document.querySelectorAll("[data-booking-filter]").forEach(button=>button.addEventListener("click",()=>{activeFilter=button.dataset.bookingFilter;document.querySelectorAll("[data-booking-filter]").forEach(b=>b.classList.toggle("is-active",b===button));renderBookings();}));
+  render();
+})();
