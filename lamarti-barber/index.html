@@ -18,8 +18,8 @@
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     <nav class="main-nav luxury-nav" aria-label="Main navigation">
       <a class="active" href="#home"><span class="nav-icon" aria-hidden="true">⌂</span>Home</a>
-      <a href="#services"><span class="nav-icon" aria-hidden="true">✂</span>Services</a>
       <a href="#styles"><span class="nav-icon" aria-hidden="true">▧</span>Styles</a>
+      <a href="#services"><span class="nav-icon" aria-hidden="true">✂</span>Services</a>
       <a href="#booking"><span class="nav-icon" aria-hidden="true">▣</span>Booking</a>
       <a href="#about"><span class="nav-icon" aria-hidden="true">✦</span>About</a>
     </nav>
@@ -66,7 +66,7 @@
         </div>
       </aside>
       <div class="hero-signature">Lamarti Barber<span></span></div>
-      <a class="hero-scroll-cue" href="#services" aria-label="Scroll to services"><span>SCROLL TO DISCOVER</span><b>⌄</b></a>
+      <a class="hero-scroll-cue" href="#styles" aria-label="Scroll to styles"><span>SCROLL TO DISCOVER</span><b>⌄</b></a>
     </section>
 
     <!-- A compact strip gives visitors useful shop information without fake live data. -->
@@ -77,21 +77,31 @@
       <div><span class="info-icon">✦</span><span><small>SHOP STATUS</small><strong class="status-label"><i></i> Check availability</strong></span></div>
     </section>
 
-    <!-- SERVICES: each card has a subtle 3D hover interaction. -->
-    <section class="section-wrap services-section" id="services">
+    <!-- STYLES GALLERY: replace the six image files with the shop's real haircut photos. -->
+    <section class="section-wrap styles-section" id="styles">
       <div class="section-heading reveal">
-        <div><p class="eyebrow">01 / THE MENU</p><h2>Made to fit<br><em>your style.</em></h2></div>
-        <p>Clean work, careful finishing and the right attention to detail. Choose your service and make it yours.</p>
+        <div><p class="eyebrow">02 / THE LOOKBOOK</p><h2>Find your<br><em>next look.</em></h2></div>
+        <p>Real cuts. Real details. Explore the styles available at Lamarti and bring your favourite reference to your appointment.</p>
       </div>
-      <div class="service-grid">
-        <article class="service-card tilt-card reveal"><span class="service-index">01</span><div class="service-symbol">✂</div><h3>Classic haircut</h3><p>A fresh cut shaped to your face, hair and personal style.</p><a href="#booking" aria-label="Book a classic haircut">BOOK THIS <b>↗</b></a></article>
-        <article class="service-card tilt-card reveal"><span class="service-index">02</span><div class="service-symbol">◒</div><h3>Fade & detail</h3><p>Precise blends, clean transitions and crisp finishing.</p><a href="#booking" aria-label="Book a fade and detail">BOOK THIS <b>↗</b></a></article>
-        <article class="service-card tilt-card reveal"><span class="service-index">03</span><div class="service-symbol">⌁</div><h3>Beard design</h3><p>Defined lines and a balanced shape for a sharp finish.</p><a href="#booking" aria-label="Book beard design">BOOK THIS <b>↗</b></a></article>
-        <article class="service-card tilt-card reveal"><span class="service-index">04</span><div class="service-symbol">✦</div><h3>Hair + beard</h3><p>A complete refresh with a consistent look from top to bottom.</p><a href="#booking" aria-label="Book hair and beard">BOOK THIS <b>↗</b></a></article>
-        <article class="service-card tilt-card reveal"><span class="service-index">05</span><div class="service-symbol">✧</div><h3>Italian cut</h3><p>A refined, textured shape with a clean modern finish.</p><a href="#booking" aria-label="Book an Italian cut">BOOK THIS <b>↗</b></a></article>
-        <article class="service-card tilt-card reveal"><span class="service-index">06</span><div class="service-symbol">⌁</div><h3>Mullet</h3><p>A bold modern silhouette with length and texture at the back.</p><a href="#booking" aria-label="Book a mullet">BOOK THIS <b>↗</b></a></article>
+      <div class="style-toolbar">
+        <p>THE STYLE EDIT <span>— UPDATED WITH OUR LATEST WORK</span></p>
+        <div class="style-filters" role="group" aria-label="Filter styles">
+          <button class="filter-button active" data-filter="all">All styles</button>
+          <button class="filter-button" data-filter="fade">Fades</button>
+          <button class="filter-button" data-filter="classic">Classic</button>
+          <button class="filter-button" data-filter="beard">Beard</button>
+        </div>
       </div>
-      <p class="price-note">Service prices will be added after confirmation with the shop.</p>
+      <div class="styles-grid">
+        <!-- HAIRCUT IMAGES: replace each .haircut-image-placeholder with <img src="assets/images/haircuts/your-file.jpg" alt="..."> -->
+        <figure class="style-card style-tall reveal" data-category="fade"><div class="haircut-image-placeholder"><span>ADD IMAGE HERE</span><small>01 / TAPER FADE</small></div><figcaption><span>01 / TAPER FADE</span><strong>Taper Fade</strong></figcaption></figure>
+        <figure class="style-card reveal" data-category="classic"><div class="haircut-image-placeholder"><span>ADD IMAGE HERE</span><small>02 / BUZZ CUT</small></div><figcaption><span>02 / BUZZ CUT</span><strong>Buzz Cut</strong></figcaption></figure>
+        <figure class="style-card reveal" data-category="fade"><div class="haircut-image-placeholder"><span>ADD IMAGE HERE</span><small>03 / HIGH FADE</small></div><figcaption><span>03 / HIGH FADE</span><strong>High Fade</strong></figcaption></figure>
+        <figure class="style-card reveal" data-category="fade"><div class="haircut-image-placeholder"><span>ADD IMAGE HERE</span><small>04 / BURST FADE</small></div><figcaption><span>04 / BURST FADE</span><strong>Burst Fade</strong></figcaption></figure>
+        <figure class="style-card reveal" data-category="classic"><div class="haircut-image-placeholder"><span>ADD IMAGE HERE</span><small>05 / ITALIAN CUT</small></div><figcaption><span>05 / ITALIAN CUT</span><strong>Italian Cut</strong></figcaption></figure>
+        <figure class="style-card reveal" data-category="classic"><div class="haircut-image-placeholder"><span>ADD IMAGE HERE</span><small>06 / MULLET</small></div><figcaption><span>06 / MULLET</span><strong>Mullet</strong></figcaption></figure>
+      </div>
+<div class="gallery-tip"><span>✳</span><p>Haircut references are for inspiration. Replace these with LAMARTI client photos (with permission) to build an authentic portfolio.</p></div>
     </section>
 
     <!-- ABOUT: the current barber profile is presented as part of the shop story. -->
@@ -142,6 +152,21 @@
 <div class="gallery-tip"><span>✳</span><p>Haircut references are for inspiration. Replace these with LAMARTI client photos (with permission) to build an authentic portfolio.</p></div>
     </section>
 
+    <!-- SERVICES: focused hair and beauty treatments. -->
+    <section class="section-wrap services-section" id="services">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">03 / THE MENU</p><h2>Care that fits<br><em>your style.</em></h2></div>
+        <p>Choose the treatment you need. Every service is focused on quality, care and a polished finish.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card tilt-card reveal"><span class="service-index">01</span><div class="service-symbol">✂</div><h3>Haircut</h3><p>A fresh, well-shaped haircut tailored to your look.</p><a href="#booking" aria-label="Book a haircut">BOOK THIS <b>↗</b></a></article>
+        <article class="service-card tilt-card reveal"><span class="service-index">02</span><div class="service-symbol">◒</div><h3>Protein Treatment</h3><p>A strengthening hair treatment that helps improve softness and manageability.</p><a href="#booking" aria-label="Book a protein treatment">BOOK THIS <b>↗</b></a></article>
+        <article class="service-card tilt-card reveal"><span class="service-index">03</span><div class="service-symbol">⌁</div><h3>Keratin Treatment</h3><p>A smoothing treatment that helps reduce frizz and make hair easier to style.</p><a href="#booking" aria-label="Book a keratin treatment">BOOK THIS <b>↗</b></a></article>
+        <article class="service-card tilt-card reveal"><span class="service-index">04</span><div class="service-symbol">✦</div><h3>Facial Treatment</h3><p>A cleansing and refreshing treatment to care for your skin.</p><a href="#booking" aria-label="Book a facial treatment">BOOK THIS <b>↗</b></a></article>
+      </div>
+      <p class="price-note">Service prices will be added after confirmation with the shop.</p>
+    </section>
+
     <!-- BOOKING: visual booking request only until the PHP/MySQL backend is connected. -->
     <section class="booking-section" id="booking">
       <div class="section-wrap booking-layout">
@@ -155,7 +180,7 @@
         <form class="booking-form reveal" id="booking-form" novalidate>
 <div class="form-heading"><span>PRIVATE APPOINTMENT</span><span>01 — 02 ✦</span></div><div class="booking-progress"><span class="booking-progress-fill" id="booking-progress-fill"></span></div>
 <div class="booking-step is-active" data-booking-step="1"><p class="booking-step-title">Choose your experience</p>
-<label for="service">Service</label><select id="service" name="service" required><option value="">Select a service</option><option>Classic haircut</option><option>Taper fade</option><option>Buzz cut</option><option>High fade</option><option>Burst fade</option><option>Italian cut</option><option>Mullet</option><option>Beard design</option><option>Hair + beard</option></select>
+<label for="service">Service</label><select id="service" name="service" required><option value="">Select a service</option><option>Haircut</option><option>Protein Treatment</option><option>Keratin Treatment</option><option>Facial Treatment</option></select>
 <div class="form-row"><div><label for="visit-date">Appointment date</label><input id="visit-date" name="date" type="date" required></div><div><label for="visit-time">Available time</label><select id="visit-time" name="time" required><option value="">Select time</option></select></div></div>
 <p class="field-hint">Appointment requests are available from 10:00 to 23:30, subject to confirmation.</p><button class="button form-submit" type="button" data-booking-next>Continue to your details →</button></div>
 <div class="booking-step" data-booking-step="2" hidden><p class="booking-step-title">Your details</p>
