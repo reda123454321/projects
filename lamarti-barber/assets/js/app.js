@@ -118,25 +118,6 @@ if (finePointer) {
   });
 }
 
-/* Demo form feedback only — no appointment is stored or sent yet. */
-document.querySelector("#booking-form")?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const message = document.querySelector("#form-message");
-
-  if (!form.reportValidity()) return;
-
-  message.textContent = "Thanks! This is a preview. Your appointment has not been sent or saved yet.";
-  form.reset();
-
-  if (dateInput) {
-    const now = new Date();
-    dateInput.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
-      .toISOString()
-      .slice(0, 10);
-  }
-});
-
 /* Keep the footer year current. */
 const year = document.querySelector("#year");
 if (year) year.textContent = String(new Date().getFullYear());
