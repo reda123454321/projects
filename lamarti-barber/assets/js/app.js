@@ -288,3 +288,24 @@ if (profileForm) {
     });
   }
 }
+
+
+/* Persistent Back control on every site page. */
+(function addGlobalBackButton(){
+  if(document.querySelector(".page-back-button")) return;
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="page-back-button";
+  button.setAttribute("aria-label","Go back to the previous page");
+  button.innerHTML='<span aria-hidden="true">←</span> BACK';
+  button.addEventListener("click",()=>{
+    if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){
+      history.back();
+    }else if(!/index\.html?$/.test(location.pathname) && !location.pathname.endsWith("/")){
+      location.href="index.html";
+    }else{
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+  });
+  document.body.appendChild(button);
+})();
