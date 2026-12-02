@@ -3,52 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#24231f">
+  <meta name="theme-color" content="#0d0f12">
   <title>Admin Dashboard — LAMARTI BARBER</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
-  <div class="admin-shell">
-    <aside class="admin-sidebar">
-      <a class="brand brand-logo" href="index.html" aria-label="Lamarti Barber home"><img src="assets/images/lamarti-barber-logo.svg" alt="LAMARTI BARBER logo"></a>
-      <nav aria-label="Admin navigation">
-        <a class="active" href="#overview">OVERVIEW</a>
-        <a href="#bookings">APPOINTMENTS</a>
-        <a href="#customers">CUSTOMERS</a>
-        <a href="#team">BARBERS</a>
-        <a href="#shop-control">SHOP STATUS</a>
-        <a href="#settings">SETTINGS</a>
-        <a href="contact.html">CONTACT PAGE</a><a href="index.html">← VIEW WEBSITE</a>
-      </nav>
-    </aside>
-    <main class="admin-main" id="overview">
-      <div class="admin-topbar"><div><p class="eyebrow">LAMARTI BARBER / CONTROL PANEL</p><h1>Dashboard</h1></div><a class="back-home" href="index.html">VIEW WEBSITE ↗</a></div>
-      <div class="admin-demo-banner"><strong>PREVIEW MODE:</strong> This dashboard is a frontend prototype. No customer data, bookings, or shop status is stored yet. Connect secure PHP + MySQL before using it in the real shop.</div>
-      <section class="admin-stat-grid" aria-label="Dashboard metrics">
-        <article class="admin-stat"><span>Today's bookings</span><strong>—</strong></article>
-        <article class="admin-stat"><span>Customers in shop</span><strong>—</strong></article>
-        <article class="admin-stat"><span>Registered clients</span><strong>—</strong></article>
-        <article class="admin-stat"><span>Pending requests</span><strong>—</strong></article>
-      </section>
-      <section class="admin-card" id="shop-control">
-        <p class="eyebrow">SHOP OPERATIONS</p><h2>Shop status</h2>
-        <p class="admin-placeholder">Choose the current state for this interface preview. In production, this action will require an authenticated administrator and will update the database.</p>
-        <div class="admin-status-options">
-          <button type="button" data-shop-status="Open">OPEN</button>
-          <button type="button" data-shop-status="On break">ON BREAK</button>
-          <button type="button" data-shop-status="Closed / Rest">CLOSED / REST</button>
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <a class="brand brand-logo" href="index.html" aria-label="Lamarti Barber home"><img src="assets/images/lamarti-barber-logo.svg" alt="LAMARTI BARBER logo"></a>
+    <nav aria-label="Admin navigation">
+      <a class="active" href="#overview">OVERVIEW</a>
+      <a href="#live-chair">IN THE CHAIR</a>
+      <a href="#bookings">APPOINTMENTS</a>
+      <a href="#customers">CUSTOMERS</a>
+      <a href="#team">BARBERS</a>
+      <a href="#shop-control">SHOP STATUS</a>
+      <a href="#settings">SETTINGS</a>
+      <a href="contact.html">CONTACT PAGE</a>
+      <a href="index.html">← VIEW WEBSITE</a>
+    </nav>
+    <div class="admin-sidebar-foot"><span class="admin-online-dot"></span> ADMIN WORKSPACE <small>DEMO MODE</small></div>
+  </aside>
+
+  <main class="admin-main" id="overview">
+    <header class="admin-topbar">
+      <div><p class="eyebrow">LAMARTI BARBER / CONTROL PANEL</p><h1>Dashboard</h1><p class="admin-welcome">Manage your clients, appointments and daily shop activity.</p></div>
+      <a class="back-home" href="index.html">VIEW WEBSITE ↗</a>
+    </header>
+
+    <div class="admin-demo-banner"><strong>DEMO DATA</strong><span>These sample clients and appointments are for interface preview only. Real customer records will appear after secure PHP + MySQL integration.</span></div>
+
+    <section class="admin-stat-grid" aria-label="Dashboard metrics">
+      <article class="admin-stat"><span>Total appointments</span><strong id="stat-total">—</strong><small>All listed appointments</small></article>
+      <article class="admin-stat"><span>In the chair now</span><strong id="stat-progress">—</strong><small>Clients currently being served</small></article>
+      <article class="admin-stat"><span>Waiting / upcoming</span><strong id="stat-waiting">—</strong><small>Not started yet</small></article>
+      <article class="admin-stat"><span>Validated today</span><strong id="stat-validated">—</strong><small>Completed and approved</small></article>
+    </section>
+
+    <section class="admin-card admin-live-card" id="live-chair">
+      <div class="admin-section-heading"><div><p class="eyebrow">LIVE SHOP FLOOR</p><h2>Clients in the chair</h2><p>Clients currently receiving a service. Validate the appointment once the service is finished.</p></div><span class="admin-live-pill"><i></i> LIVE QUEUE</span></div>
+      <div class="admin-live-list" id="admin-live-list" aria-live="polite"></div>
+    </section>
+
+    <section class="admin-card" id="bookings">
+      <div class="admin-section-heading"><div><p class="eyebrow">BOOKING MANAGEMENT</p><h2>All appointments</h2><p>Track each booking from arrival to service completion.</p></div><span class="admin-count" id="booking-count">0 APPOINTMENTS</span></div>
+      <div class="admin-toolbar">
+        <label class="admin-search"><span>⌕</span><input id="booking-search" type="search" placeholder="Search client, phone or service..." autocomplete="off"></label>
+        <div class="admin-filters" role="group" aria-label="Filter appointments">
+          <button class="is-active" type="button" data-booking-filter="all">All</button>
+          <button type="button" data-booking-filter="Upcoming">Upcoming</button>
+          <button type="button" data-booking-filter="In progress">In progress</button>
+          <button type="button" data-booking-filter="Validated">Validated</button>
         </div>
-        <p class="admin-placeholder">Preview status: <strong id="admin-status-preview">Not set</strong></p>
-      </section>
-      <section class="admin-card" id="bookings"><p class="eyebrow">DAILY ACTIVITY</p><h2>Appointments</h2><p class="admin-placeholder">Appointment management, barber schedules, cancellations, and rescheduling will appear here after backend integration.</p></section>
-      <section class="admin-card" id="customers"><p class="eyebrow">CLIENT MANAGEMENT</p><h2>Customers</h2><p class="admin-placeholder">Customer profiles, roles, and visit history will be loaded from the protected database.</p></section>
-      <section class="admin-card" id="team"><p class="eyebrow">TEAM MANAGEMENT</p><h2>Barbers</h2><p class="admin-placeholder">Admin-managed barber profiles, services, working hours, and breaks.</p></section>
-      <section class="admin-card" id="settings"><p class="eyebrow">CONFIGURATION</p><h2>Shop settings</h2><p class="admin-placeholder">Opening hours, notifications, languages, and booking rules will be configurable here.</p></section>
-    </main>
-  </div>
+      </div>
+      <div class="admin-table-wrap"><table class="admin-table">
+        <thead><tr><th>CLIENT</th><th>SERVICE</th><th>DATE & TIME</th><th>STATUS</th><th>ACTION</th></tr></thead>
+        <tbody id="admin-bookings-body"></tbody>
+      </table></div>
+      <p class="admin-empty" id="booking-empty" hidden>No appointments match your search.</p>
+    </section>
+
+    <section class="admin-card" id="customers">
+      <div class="admin-section-heading"><div><p class="eyebrow">CLIENT RELATIONSHIPS</p><h2>Registered clients</h2><p>Client directory and their appointment history.</p></div><span class="admin-count" id="customer-count">0 CLIENTS</span></div>
+      <label class="admin-search admin-customer-search"><span>⌕</span><input id="customer-search" type="search" placeholder="Search client name or email..." autocomplete="off"></label>
+      <div class="admin-customer-grid" id="admin-customers-grid"></div>
+      <p class="admin-empty" id="customer-empty" hidden>No clients found.</p>
+    </section>
+
+    <section class="admin-card" id="team"><p class="eyebrow">TEAM MANAGEMENT</p><h2>Barbers</h2><p class="admin-placeholder">Admin-managed barber profiles, services, working hours, and breaks.</p></section>
+
+    <section class="admin-card" id="shop-control">
+      <p class="eyebrow">SHOP OPERATIONS</p><h2>Shop status</h2>
+      <p class="admin-placeholder">Choose the current state for this interface preview.</p>
+      <div class="admin-status-options">
+        <button type="button" data-shop-status="Open">OPEN</button>
+        <button type="button" data-shop-status="On break">ON BREAK</button>
+        <button type="button" data-shop-status="Closed / Rest">CLOSED / REST</button>
+      </div>
+      <p class="admin-placeholder">Preview status: <strong id="admin-status-preview">Not set</strong></p>
+    </section>
+    <section class="admin-card" id="settings"><p class="eyebrow">CONFIGURATION</p><h2>Shop settings</h2><p class="admin-placeholder">Opening hours, notifications, languages, and booking rules will be configurable here.</p></section>
+  </main>
+</div>
 </body>
 </html>
