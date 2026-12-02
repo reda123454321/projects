@@ -1660,3 +1660,56 @@ body{background:var(--lux-black);color:#e9ebee}
 .profile-status{min-height:20px;color:#e6c66e;font-size:12px}
 .profile-signout{width:max-content;margin-top:22px;border:0;background:transparent;color:#9da6b1;font-size:9px;font-weight:800;letter-spacing:.12em;cursor:pointer}
 @media(max-width:560px){.account-profile-link{width:35px;height:35px}.profile-page{padding:30px 5% 65px}.profile-avatar-area{align-items:flex-start;flex-direction:column}.profile-avatar-preview{width:100px;height:100px;flex-basis:100px}}
+
+
+/* 12. Hero wordmark fit + gentle alternate marquee motion */
+.hero-left{min-width:0;width:100%}
+.luxury-wordmark{
+  width:100%;
+  max-width:100%;
+  overflow:visible;
+  font-size:clamp(43px,5.05vw,72px);
+  letter-spacing:-.078em;
+}
+.luxury-wordmark span,
+.luxury-wordmark strong{
+  width:max-content;
+  max-width:100%;
+  white-space:nowrap;
+  will-change:transform;
+}
+.luxury-wordmark span{animation:lamartiMarqueeAlternate 3.8s ease-in-out infinite alternate}
+.luxury-wordmark strong{animation:lamartiMarqueeAlternate 3.8s ease-in-out -1.9s infinite alternate}
+@keyframes lamartiMarqueeAlternate{
+  from{transform:translateX(0)}
+  to{transform:translateX(7px)}
+}
+@media(max-width:1100px){
+  .luxury-wordmark{font-size:clamp(40px,4.8vw,62px)}
+}
+@media(max-width:560px){
+  .luxury-wordmark{font-size:clamp(46px,12.5vw,66px)}
+  .luxury-wordmark span,.luxury-wordmark strong{animation-duration:4.4s}
+}
+@media(max-width:380px){
+  .luxury-wordmark{font-size:clamp(42px,12vw,49px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .luxury-wordmark span,.luxury-wordmark strong{animation:none}
+}
+
+/* Make the existing profile sign-out action easy to spot and tap. */
+.profile-signout{
+  min-height:42px;
+  padding:0 16px;
+  border:1px solid rgba(217,30,42,.55);
+  border-radius:3px;
+  background:rgba(217,30,42,.08);
+  color:#ff858c;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.profile-signout:hover{
+  transform:translateY(-2px);
+  border-color:#d91e2a;
+  background:rgba(217,30,42,.18);
+}
