@@ -197,11 +197,8 @@ if (authForm) {
       return;
     }
 
-    const existing = readLocalProfile();
-    if (existing && existing.email === email) {
-      location.href = "profile.html";
-    } else if (message) {
-      message.textContent = "No local demo profile found for this email. Create your account first. Real sign-in will be connected to the secure backend.";
+    if (message) {
+      message.textContent = "Sign-in is a preview at the moment. Secure password verification and sessions will be enabled when the PHP backend is connected. After creating your demo profile, use the profile icon on the homepage.";
     }
   });
 }
