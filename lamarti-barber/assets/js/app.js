@@ -309,3 +309,41 @@ if (profileForm) {
   });
   document.body.appendChild(button);
 })();
+
+
+/* Appointment services: multi-select with a one-tap All Services option. */
+(function initAppointmentServicePicker(){
+  const picker=document.querySelector("#booking-service-picker");
+  if(!picker)return;
+  const hidden=picker.querySelector("#service");
+  const buttons=[...picker.querySelectorAll("[data-service-choice]")];
+  const allButton=picker.querySelector('[data-service-choice="all"]');
+  const individual=buttons.filter(button=>button!==allButton);
+  const hint=picker.querySelector("#service-picker-hint");
+  const selected=new Set();
+  const sync=()=>{
+    individual.forEach(button=>{
+      const active=selected.has(button.dataset.serviceChoice);
+      button.setAttribute("aria-pressed",String(active));
+    });
+    const allSelected=selected.size===individual.length;
+    allButton.setAttribute("aria-pressed",String(allSelected));
+    hidden.value=[...selected].join(", ");
+    hidden.setCustomValidity(selected.size?"":"Please select at least one service.");
+    if(hint)hint.textContent=selected.size===0
+      ?"You can select several services. Choose All Services to select everything."
+      :allSelected
+        ?"All services selected. Tap any service to customize your selection."
+        :selected.size+" service"+(selected.size===1?"":"s")+" selected: "+[...selected].join(", ");
+  };
+  buttons.forEach(button=>button.addEventListener("click",()=>{
+    const choice=button.dataset.serviceChoice;
+    if(choice==="all"){
+      if(selected.size===individual.length)selected.clear();
+      else individual.forEach(item=>selected.add(item.dataset.serviceChoice));
+    }else if(selected.has(choice))selected.delete(choice);
+    else selected.add(choice);
+    sync();
+  }));
+  sync();
+})();
