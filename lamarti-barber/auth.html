@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24231f">
+  <title>Sign in / Sign up — LAMARTI BARBER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body class="auth-page">
+  <aside class="auth-aside">
+    <a class="brand" href="index.html"><span class="brand-mark"><span class="barber-pole" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="brand-name">LAMARTI<small>BARBER</small></span></a>
+    <div><p class="eyebrow">WELCOME TO LAMARTI</p><h1>Good style.<br><em>Starts here.</em></h1><p>Your personal space for appointments, updates, and everything happening at the shop.</p></div>
+    <a class="back-home" href="index.html">← BACK TO HOME</a>
+  </aside>
+  <main class="auth-panel">
+    <p class="eyebrow">YOUR LAMARTI ACCOUNT</p>
+    <h2 id="auth-heading" style="font:500 38px var(--serif);margin:0">Welcome back</h2>
+    <div class="auth-tabs"><a id="login-tab" class="active" href="?mode=login">SIGN IN</a><a id="signup-tab" href="?mode=signup">CREATE ACCOUNT</a></div>
+    <form class="auth-form" data-demo-auth>
+      <div id="name-field" hidden><label for="auth-name">Full name</label><input id="auth-name" name="name" autocomplete="name" placeholder="Your full name"></div>
+      <label for="auth-email">Email address</label><input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+      <button class="button button-dark" type="submit" id="auth-submit">SIGN IN ↗</button>
+      <p class="auth-note" role="status">Frontend preview only. Secure account creation, password hashing, email verification, and login sessions will be implemented in the PHP backend.</p>
+    </form>
+  </main>
+  <script>
+    // Select the requested auth view from the URL query string.
+    const mode = new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "login";
+    const signup = mode === "signup";
+    document.querySelector("#name-field").hidden = !signup;
+    document.querySelector("#auth-heading").textContent = signup ? "Create your account" : "Welcome back";
+    document.querySelector("#auth-submit").textContent = signup ? "CREATE ACCOUNT ↗" : "SIGN IN ↗";
+    document.querySelector("#login-tab").classList.toggle("active", !signup);
+    document.querySelector("#signup-tab").classList.toggle("active", signup);
+    document.querySelector("#auth-password").autocomplete = signup ? "new-password" : "current-password";
+    document.querySelector("#auth-name").required = signup;
+  </script>
+</body>
+</html>
