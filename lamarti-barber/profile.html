@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <title>Your Profile — LAMARTI BARBER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body class="profile-page">
+  <main class="profile-shell">
+    <div class="profile-topline">
+      <a href="index.html">← BACK TO LAMARTI BARBER</a>
+      <a class="auth-brand" href="index.html"><img src="assets/images/lamarti-barber-logo.svg" alt=""><span>LAMARTI <b>BARBER</b></span></a>
+    </div>
+    <section class="profile-card">
+      <p class="eyebrow">YOUR PERSONAL SPACE</p>
+      <h1>My <em>Profile.</em></h1>
+      <p>Update your profile photo and username whenever you like.</p>
+      <form class="profile-form" id="profile-form">
+        <div class="profile-avatar-area">
+          <div class="profile-avatar-preview" id="profile-avatar-preview" aria-label="Profile photo preview"><span>U</span></div>
+          <label class="profile-upload" for="profile-avatar">PROFILE PHOTO
+            <input id="profile-avatar" type="file" accept="image/*">
+            <small>Choose a photo from your device (max 8 MB).</small>
+          </label>
+        </div>
+        <label for="profile-username">USERNAME</label>
+        <input id="profile-username" name="username" type="text" minlength="2" maxlength="30" autocomplete="nickname" required placeholder="Your username">
+        <label>EMAIL ADDRESS</label>
+        <div class="profile-email" id="profile-email"></div>
+        <button class="profile-submit" type="submit">SUBMIT CHANGES ↗</button>
+        <p class="profile-status" id="profile-status" role="status" aria-live="polite"></p>
+      </form>
+      <button class="profile-signout" id="profile-signout" type="button">SIGN OUT</button>
+    </section>
+  </main>
+</body>
+</html>
