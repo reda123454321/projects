@@ -1668,8 +1668,8 @@ body{background:var(--lux-black);color:#e9ebee}
   width:100%;
   max-width:100%;
   overflow:visible;
-  font-size:clamp(43px,5.05vw,72px);
-  letter-spacing:-.078em;
+  font-size:clamp(38px,4.3vw,60px);
+  letter-spacing:-.09em;
 }
 .luxury-wordmark span,
 .luxury-wordmark strong{
@@ -1685,14 +1685,14 @@ body{background:var(--lux-black);color:#e9ebee}
   to{transform:translateX(7px)}
 }
 @media(max-width:1100px){
-  .luxury-wordmark{font-size:clamp(40px,4.8vw,62px)}
+  .luxury-wordmark{font-size:clamp(37px,4.3vw,54px)}
 }
 @media(max-width:560px){
-  .luxury-wordmark{font-size:clamp(46px,12.5vw,66px)}
+  .luxury-wordmark{font-size:clamp(39px,11vw,54px)}
   .luxury-wordmark span,.luxury-wordmark strong{animation-duration:4.4s}
 }
 @media(max-width:380px){
-  .luxury-wordmark{font-size:clamp(42px,12vw,49px)}
+  .luxury-wordmark{font-size:38px}
 }
 @media(prefers-reduced-motion:reduce){
   .luxury-wordmark span,.luxury-wordmark strong{animation:none}
