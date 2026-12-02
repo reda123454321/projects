@@ -107,3 +107,75 @@ const year = document.querySelector("#year");
 if (year) year.textContent = String(new Date().getFullYear());
 
 setLanguage("en");
+
+
+// =========================================================
+// LIVE CLOCK — Morocco local time (Africa/Casablanca)
+// =========================================================
+function updateShopClock() {
+  const clock = document.querySelector("#shop-clock");
+  const date = document.querySelector("#shop-date");
+  if (!clock || !date) return;
+
+  const now = new Date();
+  clock.textContent = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Casablanca",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  }).format(now);
+
+  date.textContent = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Casablanca",
+    weekday: "long",
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  }).format(now);
+}
+updateShopClock();
+if (document.querySelector("#shop-clock")) {
+  window.setInterval(updateShopClock, 1000);
+}
+
+// =========================================================
+// APPOINTMENT TIME SLOTS — 10:00 to 23:30
+// The final slot ends before the midnight closing time.
+// =========================================================
+const visitTimeSelect = document.querySelector("#visit-time");
+if (visitTimeSelect && visitTimeSelect.options.length <= 1) {
+  for (let minutes = 10 * 60; minutes <= (23 * 60 + 30); minutes += 30) {
+    const hours = String(Math.floor(minutes / 60)).padStart(2, "0");
+    const mins = String(minutes % 60).padStart(2, "0");
+    const option = document.createElement("option");
+    option.value = hours + ":" + mins;
+    option.textContent = hours + ":" + mins;
+    visitTimeSelect.appendChild(option);
+  }
+}
+
+// =========================================================
+// AUTHENTICATION DEMO — no credentials are stored or sent.
+// Replace with secure PHP sessions and server-side validation.
+// =========================================================
+document.querySelectorAll("[data-demo-auth]").forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const feedback = form.querySelector("[role='status']");
+    if (feedback) {
+      feedback.textContent = "Demo only. Authentication will be enabled after secure backend integration.";
+    }
+  });
+});
+
+// =========================================================
+// ADMIN STATUS PREVIEW — UI state only, not persisted.
+// The production version must save status through an admin API.
+// =========================================================
+document.querySelectorAll("[data-shop-status]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const preview = document.querySelector("#admin-status-preview");
+    if (preview) preview.textContent = button.dataset.shopStatus;
+  });
+});
