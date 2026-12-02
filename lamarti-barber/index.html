@@ -180,7 +180,18 @@
         <form class="booking-form reveal" id="booking-form" novalidate>
 <div class="form-heading"><span>PRIVATE APPOINTMENT</span><span>01 — 02 ✦</span></div><div class="booking-progress"><span class="booking-progress-fill" id="booking-progress-fill"></span></div>
 <div class="booking-step is-active" data-booking-step="1"><p class="booking-step-title">Choose your experience</p>
-<label for="service">Service</label><select id="service" name="service" required><option value="">Select a service</option><option>Haircut</option><option>Protein Treatment</option><option>Keratin Treatment</option><option>Facial Treatment</option></select>
+<label for="service">Service</label><div class="booking-service-picker" id="booking-service-picker">
+  <input type="hidden" id="service" name="service" value="" required>
+  <div class="service-picker-heading"><span>CHOOSE YOUR SERVICES</span><small>Select one or more</small></div>
+  <div class="service-choice-grid">
+    <button type="button" class="service-choice service-choice-all" data-service-choice="all" aria-pressed="false"><span class="choice-check">✓</span><span><b>All Services</b><small>Choose the complete experience</small></span><i>✦</i></button>
+    <button type="button" class="service-choice" data-service-choice="Haircut" aria-pressed="false"><span class="choice-check">✓</span><span><b>Haircut</b><small>Fresh cut & styling</small></span></button>
+    <button type="button" class="service-choice" data-service-choice="Protein Treatment" aria-pressed="false"><span class="choice-check">✓</span><span><b>Protein Treatment</b><small>Strength & care</small></span></button>
+    <button type="button" class="service-choice" data-service-choice="Keratin Treatment" aria-pressed="false"><span class="choice-check">✓</span><span><b>Keratin Treatment</b><small>Smooth & frizz control</small></span></button>
+    <button type="button" class="service-choice" data-service-choice="Facial Treatment" aria-pressed="false"><span class="choice-check">✓</span><span><b>Facial Treatment</b><small>Cleanse & refresh</small></span></button>
+  </div>
+  <p class="service-picker-hint" id="service-picker-hint" aria-live="polite">You can select several services. Choose All Services to select everything.</p>
+</div>
 <div class="form-row"><div><label for="visit-date">Appointment date</label><input id="visit-date" name="date" type="date" required></div><div><label for="visit-time">Available time</label><select id="visit-time" name="time" required><option value="">Select time</option></select></div></div>
 <p class="field-hint">Appointment requests are available from 10:00 to 23:30, subject to confirmation.</p><button class="button form-submit" type="button" data-booking-next>Continue to your details →</button></div>
 <div class="booking-step" data-booking-step="2" hidden><p class="booking-step-title">Your details</p>
