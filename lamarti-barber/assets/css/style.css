@@ -1713,3 +1713,31 @@ body{background:var(--lux-black);color:#e9ebee}
   border-color:#d91e2a;
   background:rgba(217,30,42,.18);
 }
+
+
+/* Latest refinement: compact logo, readable wordmark and clear page navigation. */
+.luxury-header .brand-logo img{width:52px;height:62px;flex-basis:52px}
+.luxury-header .brand-logo{gap:7px;min-width:145px}
+.header-wordmark strong{font-size:16px;letter-spacing:.045em}
+.header-wordmark small{font-size:9px;letter-spacing:.34em}
+.hero-main-emblem{width:min(270px,23vw);max-height:310px;object-fit:contain}
+.hero-emblem-halo{width:min(320px,27vw)}
+.footer-logo img{object-fit:contain}
+.page-back-button{position:fixed;z-index:9999;left:22px;bottom:22px;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 18px;border:1px solid rgba(212,175,55,.55);border-radius:3px;background:rgba(12,15,20,.94);color:#f4f4f5;font:800 10px/1 var(--sans);letter-spacing:.12em;box-shadow:0 12px 32px rgba(0,0,0,.35);backdrop-filter:blur(12px);cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.page-back-button:hover{transform:translateY(-3px);border-color:var(--lux-red);background:#171b21}
+.page-back-button span{color:var(--lux-red);font-size:17px;line-height:1}
+@media(max-width:560px){
+  .luxury-header .brand-logo img{width:43px;height:52px;flex-basis:43px}
+  .luxury-header .brand-logo{min-width:0;gap:5px}
+  .header-wordmark{display:flex!important}
+  .header-wordmark strong{font-size:12px}
+  .header-wordmark small{font-size:7px;letter-spacing:.28em}
+  .hero-main-emblem{width:190px;max-height:220px}
+  .hero-emblem-halo{width:225px}
+  .page-back-button{left:12px;bottom:12px;min-height:42px;padding-inline:14px;font-size:9px}
+}
+@media(max-width:380px){
+  .luxury-header .brand-logo{gap:4px}
+  .header-wordmark strong{font-size:11px}
+  .header-wordmark small{font-size:6px}
+}
