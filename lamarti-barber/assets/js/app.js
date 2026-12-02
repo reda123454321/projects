@@ -127,3 +127,25 @@ const bookingForm=document.querySelector("#booking-form");
 if(bookingForm){const steps=[...bookingForm.querySelectorAll("[data-booking-step]")],progress=document.querySelector("#booking-progress-fill");const showStep=i=>{steps.forEach((s,n)=>{s.hidden=n!==i;s.classList.toggle("is-active",n===i)});if(progress)progress.style.width=i===0?"50%":"100%";bookingForm.querySelector(".form-heading span:last-child").textContent=i===0?"01 — 02 ✦":"02 — 02 ✦"};bookingForm.querySelector("[data-booking-next]")?.addEventListener("click",()=>{const bad=[...steps[0].querySelectorAll("input,select")].find(f=>!f.checkValidity());if(bad){bad.reportValidity();return}showStep(1);steps[1].querySelector("input")?.focus()});bookingForm.querySelector("[data-booking-back]")?.addEventListener("click",()=>showStep(0));bookingForm.addEventListener("submit",e=>{e.preventDefault();const bad=[...steps[1].querySelectorAll("[required]")].find(f=>!f.checkValidity());if(bad){bad.reportValidity();return}const m=document.querySelector("#form-message");m.textContent="Your details look good. This is a preview: no appointment has been sent or saved.";m.classList.add("is-success")})}
 document.querySelector("#contact-form")?.addEventListener("submit",e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const m=document.querySelector("#contact-message-status");m.textContent="Thank you. Message delivery will work after the secure contact backend is connected.";m.classList.add("is-success")});
 document.querySelectorAll("[data-shop-status]").forEach(b=>b.addEventListener("click",()=>{const p=document.querySelector("#admin-status-preview");if(p)p.textContent=b.dataset.shopStatus;document.querySelectorAll("[data-shop-status]").forEach(x=>x.classList.toggle("is-selected",x===b))}));
+
+/* Luxury hero clock and shop state: Morocco local time. */
+function updateLuxuryHeroWidgets(){
+  const now=new Date();
+  const timeOptions={timeZone:"Africa/Casablanca",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false};
+  const dateOptions={timeZone:"Africa/Casablanca",weekday:"short",month:"short",day:"2-digit",year:"numeric",timeZoneName:"short"};
+  const clock=document.querySelector("#hero-clock");
+  const date=document.querySelector("#hero-date");
+  const status=document.querySelector("#hero-shop-status");
+  if(clock) clock.textContent=new Intl.DateTimeFormat("en-GB",timeOptions).format(now);
+  if(date) date.textContent=new Intl.DateTimeFormat("en-GB",dateOptions).format(now);
+  if(status){
+    const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Casablanca",hour:"2-digit",hourCycle:"h23"}).formatToParts(now);
+    const hour=Number(parts.find(part=>part.type==="hour")?.value||0);
+    const open=hour>=10;
+    status.textContent=open?"Open":"Closed";
+    status.classList.toggle("shop-open",open);
+    status.classList.toggle("shop-closed",!open);
+  }
+}
+updateLuxuryHeroWidgets();
+window.setInterval(updateLuxuryHeroWidgets,1000);
