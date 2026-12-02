@@ -149,3 +149,145 @@ function updateLuxuryHeroWidgets(){
 }
 updateLuxuryHeroWidgets();
 window.setInterval(updateLuxuryHeroWidgets,1000);
+
+
+/* Local demo account + profile. Replace with secure PHP sessions/database before production. */
+const PROFILE_STORAGE_KEY = "lamartiBarberProfile";
+
+function readLocalProfile() {
+  try { return JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || "null"); }
+  catch { return null; }
+}
+
+function syncAccountHeader() {
+  const actions = document.querySelector(".luxury-header-actions");
+  if (!actions) return;
+  const profile = readLocalProfile();
+  const signUpLink = actions.querySelector('a[href*="mode=signup"]');
+  if (profile && signUpLink) {
+    const link = document.createElement("a");
+    link.className = "account-profile-link";
+    link.href = "profile.html";
+    link.setAttribute("aria-label", "Open your profile");
+    link.innerHTML = profile.avatar
+      ? '<img src="' + profile.avatar + '" alt="">'
+      : '<span class="profile-avatar-fallback">' + (profile.username || "U").trim().charAt(0).toUpperCase() + '</span>';
+    signUpLink.replaceWith(link);
+  }
+}
+syncAccountHeader();
+
+/* Signup stores only a local demo profile, never the password. */
+const authForm = document.querySelector("[data-demo-auth]");
+if (authForm) {
+  authForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!authForm.reportValidity()) return;
+    const params = new URLSearchParams(location.search);
+    const mode = params.get("mode") === "signup" ? "signup" : "login";
+    const email = document.querySelector("#auth-email")?.value.trim().toLowerCase();
+    const message = authForm.querySelector(".auth-note");
+
+    if (mode === "signup") {
+      const username = document.querySelector("#auth-name")?.value.trim();
+      if (!username || !email) return;
+      const profile = { username, email, avatar: "", createdAt: new Date().toISOString() };
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+      location.href = "profile.html?welcome=1";
+      return;
+    }
+
+    const existing = readLocalProfile();
+    if (existing && existing.email === email) {
+      location.href = "profile.html";
+    } else if (message) {
+      message.textContent = "No local demo profile found for this email. Create your account first. Real sign-in will be connected to the secure backend.";
+    }
+  });
+}
+
+/* Profile editor: preview image, resize it, and save profile changes locally. */
+const profileForm = document.querySelector("#profile-form");
+if (profileForm) {
+  const profile = readLocalProfile();
+  if (!profile) {
+    location.replace("auth.html?mode=signup");
+  } else {
+    const usernameInput = document.querySelector("#profile-username");
+    const emailOutput = document.querySelector("#profile-email");
+    const avatarPreview = document.querySelector("#profile-avatar-preview");
+    const avatarInput = document.querySelector("#profile-avatar");
+    const status = document.querySelector("#profile-status");
+    const setAvatar = (data) => {
+      avatarPreview.innerHTML = data
+        ? '<img src="' + data + '" alt="Your profile photo">'
+        : '<span>' + (usernameInput.value.trim().charAt(0) || "U").toUpperCase() + '</span>';
+    };
+    usernameInput.value = profile.username || "";
+    emailOutput.textContent = profile.email || "";
+    setAvatar(profile.avatar || "");
+
+    avatarInput?.addEventListener("change", () => {
+      const file = avatarInput.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        status.textContent = "Please choose an image file.";
+        avatarInput.value = "";
+        return;
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        status.textContent = "Choose an image smaller than 8 MB.";
+        avatarInput.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, 420 / Math.max(image.width, image.height));
+          canvas.width = Math.round(image.width * scale);
+          canvas.height = Math.round(image.height * scale);
+          canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL("image/jpeg", 0.78);
+          profile.avatar = compressed;
+          setAvatar(compressed);
+          status.textContent = "Photo ready. Press SUBMIT to save your changes.";
+        };
+        image.onerror = () => { status.textContent = "Could not load that image. Try another one."; };
+        image.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    usernameInput?.addEventListener("input", () => {
+      if (!profile.avatar) setAvatar("");
+    });
+
+    profileForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!profileForm.reportValidity()) return;
+      const username = usernameInput.value.trim();
+      if (username.length < 2) {
+        usernameInput.setCustomValidity("Username must contain at least 2 characters.");
+        usernameInput.reportValidity();
+        usernameInput.setCustomValidity("");
+        return;
+      }
+      profile.username = username;
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+        status.textContent = "Profile updated successfully.";
+        setAvatar(profile.avatar || "");
+        syncAccountHeader();
+      } catch {
+        status.textContent = "Could not save this photo. Please choose a smaller image.";
+      }
+    });
+
+    document.querySelector("#profile-signout")?.addEventListener("click", () => {
+      localStorage.removeItem(PROFILE_STORAGE_KEY);
+      location.href = "index.html";
+    });
+  }
+}
